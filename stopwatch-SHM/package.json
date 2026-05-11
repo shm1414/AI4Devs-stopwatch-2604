@@ -1,0 +1,17 @@
+{
+  "name": "stopwatch",
+  "version": "1.0.0",
+  "description": "Vanilla JS stopwatch — AI4Devs exercise",
+  "type": "module",
+  "scripts": {
+    "test":          "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint":          "eslint script.js"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^1.0.0",
+    "eslint":              "^8.0.0",
+    "jsdom":               "^24.0.0",
+    "vitest":              "^1.0.0"
+  }
+}

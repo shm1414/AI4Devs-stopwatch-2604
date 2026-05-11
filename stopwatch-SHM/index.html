@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f0f0;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .display {
+      background: #dde3ff;
+      border: 3px solid #2a2a2a;
+      border-radius: 20px;
+      padding: 1.5rem 3rem 1.2rem;
+      text-align: right;
+      min-width: 420px;
+    }
+
+    .time-main {
+      font-size: 5rem;
+      font-weight: bold;
+      color: #111;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .time-ms {
+      font-size: 1.2rem;
+      color: #333;
+      margin-top: 0.2rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 2rem;
+    }
+
+    button {
+      width: 160px;
+      height: 70px;
+      border: 3px solid #1a1a1a;
+      border-radius: 14px;
+      font-size: 1.6rem;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      transition: filter 0.1s, transform 0.1s;
+      color: #111;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #0055ff;
+      outline-offset: 3px;
+    }
+
+    button:active {
+      filter: brightness(0.88);
+      transform: scale(0.97);
+    }
+
+    #btn-primary            { background: #22c322; }
+    #btn-primary.is-running { background: #f5a623; }
+    #btn-primary.is-paused  { background: #22c322; }
+
+    #btn-clear { background: #e02020; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div
+      class="display"
+      role="timer"
+      aria-live="off"
+      aria-label="Stopwatch display"
+    >
+      <div class="time-main" id="display-main">00:00:00</div>
+      <div class="time-ms" id="display-ms">000</div>
+    </div>
+    <div class="buttons">
+      <button id="btn-primary" aria-label="Start stopwatch">Start</button>
+      <button id="btn-clear" aria-label="Clear stopwatch">Clear</button>
+    </div>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
